@@ -1,0 +1,46 @@
+$ \ocaml -I . list_5_4_0.cmo
+OCaml version 4.14.1
+
+# List_5_4_0.assoc_repl;;
+- : 'a -> 'b -> ('a * 'b) list -> ('a * 'b) list = <fun>
+
+# List_5_4_0.assoc_repl "b" 31 ["a", 21; "b", 33; "d", 41] ;;
+- : (string * int) list = [("a", 21); ("b", 31); ("d", 41)]
+
+# let lst = ["a", 21; "b", 33; "d", 41] ;;
+val lst : (string * int) list = [("a", 21); ("b", 33); ("d", 41)]
+
+# let lst_2 = List_5_4_0.assoc_repl "b" 31 lst;;
+val lst_2 : (string * int) list = [("a", 21); ("b", 31); ("d", 41)]
+
+# let a, b, d = match lst with a::b::d::[] -> (a,b,d) | _ -> assert false;;
+val a : string * int = ("a", 21)
+val b : string * int = ("b", 33)
+val d : string * int = ("d", 41)
+
+# let a_2, r, d_2 = match lst_2 with a::b::d::[] -> (a,b,d) | _ -> assert false;;
+val a_2 : string * int = ("a", 21)
+val r : string * int = ("b", 31)
+val d_2 : string * int = ("d", 41)
+
+# a=a_2, a==a_2;;
+- : bool * bool = (true, true)
+
+# d=d_2, d==d_2;;
+- : bool * bool = (true, true)
+
+# b=r, b==r;;
+- : bool * bool = (false, false)
+
+# let b0, b1 = match b with a, b -> (a, b) ;;
+val b0 : string = "b"
+val b1 : int = 33
+
+# let r0, r1 = match r with a, b -> (a, b) ;;
+val r0 : string = "b"
+val r1 : int = 31
+
+# r0=b0, r0==b0;;
+- : bool * bool = (true, true)
+
+# 
