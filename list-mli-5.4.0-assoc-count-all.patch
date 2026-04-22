@@ -1,0 +1,17 @@
+--- list.mli.orig-5.4.0	2026-04-17 16:19:56.186395233 +0200
++++ list.mli	2026-04-17 18:14:53.123823306 +0200
+@@ -439,6 +439,14 @@
+    list [l].
+  *)
+ 
++val assoc_count : 'a -> ('a * 'b) t -> int
++(** [assoc_all a l] returns the number of values associated with key [a]. *)
++
++val assoc_all : 'a -> ('a * 'b) list -> 'b list
++(** [assoc_all a l] lists all values associated with key [a]. Returns an
++   empty list if none are found.
++ *)
++
+ val assoc_opt : 'a -> ('a * 'b) list -> 'b option
+ (** [assoc_opt a l] returns the value associated with key [a] in the list of
+     pairs [l]. That is,
