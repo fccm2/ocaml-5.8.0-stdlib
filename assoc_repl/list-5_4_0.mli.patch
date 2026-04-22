@@ -1,0 +1,15 @@
+--- list.mli.orig-5.4.0	2026-04-14 18:03:11.991108064 +0200
++++ list_5_4_0.mli	2026-04-14 17:48:59.092134741 +0200
+@@ -439,6 +439,12 @@
+    list [l].
+  *)
+ 
++val assoc_repl : 'a -> 'b -> ('a * 'b) list -> ('a * 'b) list
++(** [assoc_repl a b l] returns the input list with the value associated
++    with key [a] replaced by [b].
++    @since 5.4.1
++ *)
++
+ val assoc_opt : 'a -> ('a * 'b) list -> 'b option
+ (** [assoc_opt a l] returns the value associated with key [a] in the list of
+     pairs [l]. That is,

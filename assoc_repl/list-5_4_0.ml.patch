@@ -1,0 +1,14 @@
+--- list.ml.orig-5.4.0	2026-04-14 18:03:43.073107092 +0200
++++ list_5_4_0.ml	2026-04-14 17:44:35.613142978 +0200
+@@ -205,6 +205,11 @@
+     [] -> None
+   | (a,b)::l -> if compare a x = 0 then Some b else assoc_opt x l
+ 
++let rec assoc_repl x b = function
++  | [] -> []
++  | (a, _ as pair) :: l ->
++      if compare a x = 0 then (a, b) :: l else pair :: assoc_repl x b l
++
+ let rec assq x = function
+     [] -> raise Not_found
+   | (a,b)::l -> if a == x then b else assq x l
