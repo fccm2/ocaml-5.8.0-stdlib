@@ -1,0 +1,25 @@
+$ ocaml -I . list.cmo
+Enter #help;; for help.
+
+# List.assoc_count;;
+- : 'a -> ('a * 'b) List.t -> int = <fun>
+
+# List.assoc_all;;
+- : 'a -> ('a * 'b) list -> 'b list = <fun>
+
+# let ass_lst = [("a", 3); ("b", 2); ("c", 5)];;
+val ass_lst : (string * int) list = [("a", 3); ("b", 2); ("c", 5)]
+
+# List.assoc_count "a" ass_lst;;
+- : int = 1
+
+# List.assoc_count "d" ass_lst;;
+- : int = 0
+
+# List.assoc_count "b" (("b", 3)::ass_lst);;
+- : int = 2
+
+# List.assoc_all "b" (("b", 3)::ass_lst);;
+- : int list = [3; 2]
+
+#
