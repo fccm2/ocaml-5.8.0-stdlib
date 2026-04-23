@@ -7,7 +7,7 @@
 +val assoc_repl : 'a -> 'b -> ('a * 'b) list -> ('a * 'b) list
 +(** [assoc_repl a b l] returns the input list with the value associated
 +    with key [a] replaced by [b].
-+    @since 5.4.1
++    @since 5.4.2
 + *)
 +
  val assoc_opt : 'a -> ('a * 'b) list -> 'b option
